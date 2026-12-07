@@ -23,7 +23,10 @@ export default defineConfig(() => {
       },
     },
     build: {
-      sourcemap: !isProduction,
+      // Sourcemaps expõem o código fonte; o build é sempre de produção
+      // (`vite build` nunca corre em dev), por isso nunca os geramos. O
+      // check-no-dev-exposure falha o deploy se algum .map chegar a dist/.
+      sourcemap: false,
     },
     server: {
       // Allowlist de hosts para desenvolvimento local autorizado.
