@@ -2,5 +2,12 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": "express",
   "installCommand": "npm install",
-  "buildCommand": "npm run build && node scripts/copy-dist-to-public.mjs && rm -f server.ts server.js"
+  "buildCommand": "npm run build && node scripts/copy-dist-to-public.mjs && rm -f server.ts server.js",
+  "rewrites": [
+    {
+      "source": "/(.*)",
+      "destination": "/api/index.js"
+    }
+  ],
+  "outputDirectory": "public"
 }
